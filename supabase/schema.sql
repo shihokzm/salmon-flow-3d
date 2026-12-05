@@ -1,0 +1,52 @@
+create table public.stations (
+  station_number text primary key,
+  station_name   text not null,
+  latitude       double precision,
+  longitude      double precision
+);
+
+create table public.observations (
+  station_number   text not null references public.stations,
+  observed_at      timestamptz not null,
+  datetime_lst     text,
+  level            numeric,
+  discharge        numeric,
+  level_symbol     text,
+  discharge_symbol text,
+  fetched_at       timestamptz not null default now(),
+  primary key (station_number, observed_at)
+);
+
+create table public.ingest_runs (
+  id            bigint generated always as identity primary key,
+  started_at    timestamptz not null default now(),
+  finished_at   timestamptz,
+  status        text not null default 'running'
+                check (status in ('running', 'success', 'failed')),
+  rows_upserted integer not null default 0,
+  error_message text
+);
+
+create table public.species_records (
+  station_number text not null references public.stations,
+  species        text not null,
+  source_title   text not null,
+  source_url     text not null,
+  note           text,
+  primary key (station_number, species)
+);
+
+alter table public.stations        enable row level security;
+alter table public.observations    enable row level security;
+alter table public.ingest_runs     enable row level security;
+alter table public.species_records enable row level security;
+
+grant select, insert, update on
+  public.stations,
+  public.observations,
+  public.ingest_runs,
+  public.species_records
+to service_role;
+
+insert into public.stations (station_number, station_name, latitude, longitude)
+values ('08HA011', 'COWICHAN RIVER NEAR DUNCAN', 48.77308, -123.71447);
