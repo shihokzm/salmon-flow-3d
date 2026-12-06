@@ -27,7 +27,11 @@ describe('toObservationRow', () => {
   });
 
   it('keeps null as null and 0 as 0', () => {
-    const row = toObservationRow({ ...feature.properties, LEVEL: 0, DISCHARGE: null });
+    const row = toObservationRow({
+      ...feature.properties,
+      LEVEL: 0,
+      DISCHARGE: null,
+    });
     expect(row.level).toBe(0);
     expect(row.discharge).toBeNull();
   });
