@@ -1,5 +1,6 @@
 import { toObservationRow } from './toObservationRow.js';
 import type { HydrometricProperties } from './toObservationRow.js';
+import { supabase } from '../db/client.js';
 
 type HydrometricFeature = {
   properties: HydrometricProperties;
@@ -17,11 +18,16 @@ async function fetchData() {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
   const data: HydrometricResponse = await response.json();
-  console.log(
-    data.features.map((feature: HydrometricFeature) =>
-      toObservationRow(feature.properties),
-    ),
+  const row = data.features.map((feature: HydrometricFeature) =>
+    toObservationRow(feature.properties),
   );
+  const insertResponse = await supabase.from('observations').upsert(row);
+  if (insertResponse.error) {
+    throw new Error(
+      insertResponse.error.code + ': ' + insertResponse.error.message,
+    );
+  }
+  console.log('Data inserted successfully:', row.length, 'rows');
 }
 
 fetchData();
