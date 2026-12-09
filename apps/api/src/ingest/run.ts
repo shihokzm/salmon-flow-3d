@@ -15,8 +15,42 @@ type HydrometricResponse = {
 };
 
 async function fetchData() {
-  let nextUrl: string | null =
-    'https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=08HA011&sortby=-DATETIME&limit=500&f=json';
+  let stationNumber = '08HA011';
+  let nextUrl: string | null = '';
+  const getLastInsert = await supabase
+    .from('observations')
+    .select('observed_at')
+    .eq('station_number', stationNumber)
+    .order('observed_at', { ascending: false })
+    .limit(1);
+  const lastObservedAt = getLastInsert.data?.[0]?.observed_at;
+
+  if (getLastInsert.error) {
+    console.error('Error fetching last insert:', getLastInsert.error);
+  } else if (getLastInsert.data && getLastInsert.data.length > 0) {
+    console.log(`Last insert for station ${stationNumber}:`, lastObservedAt);
+  } else if (getLastInsert.data && getLastInsert.data.length === 0) {
+    console.log(`No data found for station ${stationNumber}.`);
+  }
+  const lastTime: number | null = lastObservedAt
+    ? new Date(lastObservedAt).getTime()
+    : null;
+  const nextRunTime =
+    lastTime !== null ? new Date(lastTime - 24 * 60 * 60 * 1000) : null;
+  console.log(
+    `Next run for station ${stationNumber}:`,
+    nextRunTime?.toISOString(),
+  );
+
+  nextUrl = `https://api.weather.gc.ca/collections/hydrometric-realtime/items?STATION_NUMBER=${stationNumber}&sortby=-DATETIME&limit=500&f=json`;
+
+  if (nextRunTime) {
+    const nextUrlObj = new URL(nextUrl);
+    const dateString: string = nextRunTime.toISOString() + `/..`;
+    nextUrlObj.searchParams.set('datetime', dateString);
+    nextUrl = nextUrlObj.toString();
+  }
+  console.log(`Fetching data from URL: ${nextUrl}`);
   let totalCount = 0;
   const { data: runData, error: runError } = await supabase
     .from('ingest_runs')
