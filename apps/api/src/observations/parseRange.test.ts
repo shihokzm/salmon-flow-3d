@@ -79,4 +79,17 @@ describe('parseRange', () => {
       error: 'Both from and to dates must be provided',
     });
   });
+  // a "to" date in the future is allowed (the future part simply has no data)
+  it('allows a to date in the future', () => {
+    const result = parseRange(
+      '2026-12-01T00:00:00.000Z',
+      '2026-12-13T00:00:00.000Z',
+      now,
+    );
+    expect(result).toEqual({
+      ok: true,
+      from: '2026-12-01T00:00:00.000Z',
+      to: '2026-12-13T00:00:00.000Z',
+    });
+  });
 });
