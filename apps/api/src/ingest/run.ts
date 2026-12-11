@@ -1,6 +1,6 @@
-import { toObservationRow } from './toObservationRow.js';
-import type { HydrometricProperties } from './toObservationRow.js';
-import { supabase } from '../db/client.js';
+import { toObservationRow } from './toObservationRow';
+import type { HydrometricProperties } from './toObservationRow';
+import { supabase } from '../db/client';
 
 type HydrometricFeature = {
   properties: HydrometricProperties;
