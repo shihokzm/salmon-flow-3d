@@ -3,6 +3,7 @@ import app from './app';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getLatestObservation } from './observations/getLatestObservation';
 import { getObservationsInRange } from './observations/getObservationsInRange';
+import { getLastSuccessfulIngest } from './ingest/getLastSuccessfulIngest';
 
 vi.mock('./observations/getLatestObservation', () => ({
   getLatestObservation: vi.fn(),
@@ -10,12 +11,36 @@ vi.mock('./observations/getLatestObservation', () => ({
 vi.mock('./observations/getObservationsInRange', () => ({
   getObservationsInRange: vi.fn(),
 }));
+vi.mock('./ingest/getLastSuccessfulIngest', () => ({
+  getLastSuccessfulIngest: vi.fn(),
+}));
 
 describe('GET /health', () => {
-  it('should return 200 OK', async () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('returns 200 with the last successful ingest time', async () => {
+    vi.mocked(getLastSuccessfulIngest).mockResolvedValue(
+      '2026-12-12T02:23:00+00:00',
+    );
+
     const response = await request(app).get('/health');
     expect(response.status).toBe(200);
-    expect(response.body).toEqual({ status: 'ok' });
+    expect(response.body).toEqual({
+      status: 'ok',
+      lastSuccessfulIngestAt: '2026-12-12T02:23:00+00:00',
+    });
+  });
+
+  it('returns 500 if the ingest status cannot be read', async () => {
+    vi.mocked(getLastSuccessfulIngest).mockRejectedValue(
+      new Error('Database error'),
+    );
+
+    const response = await request(app).get('/health');
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Internal server error' });
   });
 });
 
