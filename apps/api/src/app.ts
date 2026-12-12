@@ -1,10 +1,14 @@
 import express, { type Express } from 'express';
+import cors from 'cors';
 import { getLatestObservation } from './observations/getLatestObservation';
 import { parseRange } from './observations/parseRange';
 import { getObservationsInRange } from './observations/getObservationsInRange';
 import { downsampleHourly } from './observations/downsampleHourly';
 
+const originUrl: string = process.env.CORS_ORIGIN || 'http://localhost:3000';
 const app: Express = express();
+
+app.use(cors({ origin: originUrl }));
 
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
