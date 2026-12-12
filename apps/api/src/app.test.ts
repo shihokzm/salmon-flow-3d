@@ -2,9 +2,13 @@ import request from 'supertest';
 import app from './app';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { getLatestObservation } from './observations/getLatestObservation';
+import { getObservationsInRange } from './observations/getObservationsInRange';
 
 vi.mock('./observations/getLatestObservation', () => ({
   getLatestObservation: vi.fn(),
+}));
+vi.mock('./observations/getObservationsInRange', () => ({
+  getObservationsInRange: vi.fn(),
 }));
 
 describe('GET /health', () => {
@@ -58,5 +62,78 @@ describe('GET /stations/:stationNumber/latest', () => {
       error: 'Internal server error',
     });
     expect(getLatestObservation).toHaveBeenCalledWith('08HA011');
+  });
+});
+
+describe('GET /stations/:stationNumber/range', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+  // valid range: returns 200 with hourly downsampled points
+  it('returns 200 with hourly downsampled points', async () => {
+    // what we expected to get return
+    const observations = [
+      {
+        observedAt: '2026-12-10T00:15:00Z',
+        level: 1,
+        discharge: 10,
+      },
+      { observedAt: '2026-12-10T00:45:00Z', level: 2, discharge: 20 },
+      { observedAt: '2026-12-10T01:15:00Z', level: 3, discharge: 30 },
+    ];
+    // data for display
+    const observationRangeData = {
+      stationNumber: '08HA011',
+      from: '2026-12-10T00:00:00.000Z',
+      to: '2026-12-11T00:00:00.000Z',
+      resolution: 'hourly',
+      points: [
+        { observedAt: '2026-12-10T00:45:00Z', level: 2, discharge: 20 },
+        { observedAt: '2026-12-10T01:15:00Z', level: 3, discharge: 30 },
+      ],
+    };
+    vi.mocked(getObservationsInRange).mockResolvedValue(observations);
+
+    const response = await request(app).get(
+      '/stations/08HA011/range?from=2026-12-10T00:00:00Z&to=2026-12-11T00:00:00Z',
+    );
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual(observationRangeData);
+    expect(getObservationsInRange).toHaveBeenCalledWith({
+      stationNumber: '08HA011',
+      from: '2026-12-10T00:00:00.000Z',
+      to: '2026-12-11T00:00:00.000Z',
+    });
+  });
+
+  // no observations in the range: returns 200 with an empty points array
+  it('returns 200 with empty points when there is no data in the range', async () => {
+    vi.mocked(getObservationsInRange).mockResolvedValue([]);
+
+    const response = await request(app).get(
+      '/stations/08HA011/range?from=2026-12-10T00:00:00Z&to=2026-12-11T00:00:00Z',
+    );
+    expect(response.status).toBe(200);
+    expect(response.body.points).toEqual([]);
+  });
+  // invalid range: returns 400 and does not query the database
+  it('returns 400 for an invalid range without querying the database', async () => {
+    const response = await request(app).get(
+      '/stations/08HA011/range?from=invalid&to=2026-12-11T00:00:00Z',
+    );
+    expect(response.status).toBe(400);
+    expect(response.body).toEqual({ error: 'Invalid from date' });
+    expect(getObservationsInRange).not.toHaveBeenCalled();
+  });
+  // database error: returns 500 with a generic message
+  it('returns 500 if there is an error fetching the observations', async () => {
+    vi.mocked(getObservationsInRange).mockRejectedValue(
+      new Error('Database error'),
+    );
+    const response = await request(app).get(
+      '/stations/08HA011/range?from=2026-12-10T00:00:00Z&to=2026-12-11T00:00:00Z',
+    );
+    expect(response.status).toBe(500);
+    expect(response.body).toEqual({ error: 'Internal server error' });
   });
 });

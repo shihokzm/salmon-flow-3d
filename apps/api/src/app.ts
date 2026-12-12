@@ -1,5 +1,8 @@
 import express, { type Express } from 'express';
 import { getLatestObservation } from './observations/getLatestObservation';
+import { parseRange } from './observations/parseRange';
+import { getObservationsInRange } from './observations/getObservationsInRange';
+import { downsampleHourly } from './observations/downsampleHourly';
 
 const app: Express = express();
 
@@ -22,6 +25,40 @@ app.get('/stations/:stationNumber/latest', async (req, res) => {
   } catch (error) {
     console.error(
       `Unexpected error fetching latest observation for station ${stationNumber}:`,
+      error,
+    );
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
+app.get('/stations/:stationNumber/range', async (req, res) => {
+  const stationNumber = req.params.stationNumber;
+  const from = typeof req.query.from === 'string' ? req.query.from : undefined;
+  const to = typeof req.query.to === 'string' ? req.query.to : undefined;
+  try {
+    const checkRange = parseRange(from, to, new Date());
+    if (!checkRange.ok) {
+      res.status(400).json({
+        error: checkRange.error,
+      });
+    } else {
+      const dataInRange = await getObservationsInRange({
+        stationNumber: stationNumber,
+        from: checkRange.from,
+        to: checkRange.to,
+      });
+      const displayData = downsampleHourly(dataInRange);
+      res.status(200).json({
+        stationNumber: stationNumber,
+        from: checkRange.from,
+        to: checkRange.to,
+        resolution: 'hourly',
+        points: displayData,
+      });
+    }
+  } catch (error) {
+    console.error(
+      `Unexpected error fetching observations for station ${stationNumber}:`,
       error,
     );
     res.status(500).json({ error: 'Internal server error' });
