@@ -163,4 +163,12 @@
   [data-mode='kids'] body {
     font-family: var(--font-nunito), system-ui, sans-serif;
   }
+
+  /* Everything that can be clicked shows the hand. */
+  a[href],
+  button:not(:disabled),
+  label:has(input:enabled),
+  label input:enabled {
+    cursor: pointer;
+  }
 }
