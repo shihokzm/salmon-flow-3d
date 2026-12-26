@@ -137,6 +137,11 @@ export const uiIcons = {
       <path d="M12 6q-4-3-10-1v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
     </svg>
   ),
+  sparkle: (props) => (
+    <svg viewBox="0 0 24 24" strokeWidth="2" {...props}>
+      <path d="M10 4.5l2.2 5.8L18 12.5l-5.8 2.2L10 20.5l-2.2-5.8L2 12.5l5.8-2.2zM19 2.5v5m-2.5-2.5h5" />
+    </svg>
+  ),
   sun: (props) => (
     <svg viewBox="0 0 24 24" strokeWidth="1.85" {...props}>
       <circle cx="12" cy="12" r="4.5" />

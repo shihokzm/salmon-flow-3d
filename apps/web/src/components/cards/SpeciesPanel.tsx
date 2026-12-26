@@ -2,9 +2,14 @@ import Image from 'next/image';
 import Button from '@/src/components/ui/Button';
 import PanelIconButton from '@/src/components/ui/PanelIconButton';
 import Pill from '@/src/components/ui/Pill';
+import SalmonBook from './SalmonBook';
 import type { SpeciesRecord } from '@/src/lib/types';
 
 type Props = {
+  /** Kids shows the species as a stamp book. */
+  mode: 'standard' | 'kids';
+  /** The names of the species the visitor has met. Only Kids shows them. */
+  met: string[];
   /** Null when the records could not load. */
   species: SpeciesRecord[] | null;
   /** True while "Try again" is loading. */
@@ -24,6 +29,8 @@ const focusRing =
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 
 export default function SpeciesPanel({
+  mode,
+  met,
   species,
   loading,
   onRetry,
@@ -57,8 +64,7 @@ export default function SpeciesPanel({
           </h2>
           {record && (
             <p className="text-std-body kids:text-kids-body">
-              Last <span className="kids:hidden">recorded</span>
-              <span className="hidden kids:inline">counted</span> in{' '}
+              Last recorded{mode === 'kids' && ' here'} in{' '}
               <strong>{record.latestCountedYear ?? '—'}</strong>
             </p>
           )}
@@ -88,6 +94,13 @@ export default function SpeciesPanel({
         <p className={message}>
           No salmon species recorded in DFO NuSEDS for this river.
         </p>
+      ) : mode === 'kids' ? (
+        <SalmonBook
+          species={species.map((s) => s.species)}
+          selected={selected}
+          met={met}
+          onSelect={onSelect}
+        />
       ) : (
         <ul className="grid grid-cols-5 gap-2">
           {species.map(({ species: name }) => {
@@ -98,7 +111,7 @@ export default function SpeciesPanel({
                   type="button"
                   aria-pressed={name === selected}
                   onClick={() => onSelect(name)}
-                  className={`group flex w-full flex-col items-center gap-2 rounded-md text-std-small aria-pressed:font-bold kids:text-kids-small kids:aria-pressed:font-[850] ${focusRing}`}
+                  className={`group flex w-full flex-col items-center gap-2 rounded-md text-std-small aria-pressed:font-bold ${focusRing}`}
                 >
                   <span className="flex size-15 items-center justify-center rounded-full bg-white/75 ring-kids-on outline-white transition-transform group-aria-pressed:scale-110 group-aria-pressed:bg-white group-aria-pressed:ring-3 group-aria-pressed:outline-2 group-aria-pressed:outline-offset-3 motion-reduce:transition-none max-[374px]:size-13 sm:size-16">
                     {PICTURES.includes(picture) && (

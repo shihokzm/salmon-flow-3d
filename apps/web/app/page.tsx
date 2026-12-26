@@ -50,6 +50,8 @@ function MapPage() {
   const [chosenSpecies, setChosenSpecies] = useState<
     Species | null | undefined
   >(undefined);
+  // The salmon met so far, in every river. They stay until the page is closed.
+  const [metSpecies, setMetSpecies] = useState<string[]>([]);
   const [salmonOpen, setSalmonOpen] = useState(true);
   const [metric, setMetric] = useState<Metric>('level');
   const [period, setPeriod] = useState<Period>('30d');
@@ -61,6 +63,8 @@ function MapPage() {
     chosenSpecies === undefined
       ? firstSpecies(species?.species ?? [])
       : chosenSpecies;
+  // The salmon on screen counts too, also the one that was there at the start.
+  const met = selectedSpecies ? [...metSpecies, selectedSpecies] : metSpecies;
   const reducedMotion = useReducedMotion();
   const currentTime = useNow();
   const [kidsPeriod, setKidsPeriod] = useState<KidsPeriod>('1d');
@@ -85,6 +89,11 @@ function MapPage() {
     // another river on the way starts the wait again.
     clearTimeout(enterTimer.current);
     enterTimer.current = setTimeout(() => setEntered(true), 1400);
+  }
+
+  function selectSalmon(name: string) {
+    setMetSpecies([...new Set([...met, name])]);
+    setChosenSpecies(name === selectedSpecies ? null : toFishModel(name));
   }
 
   function backToMap() {
@@ -202,15 +211,13 @@ function MapPage() {
           {entered && progress > 0.9 && (
             <div className="absolute inset-x-5 bottom-10 z-10 sm:right-auto sm:bottom-8 sm:left-[34px]">
               <SpeciesPanel
+                mode={settings.mode}
+                met={met}
                 species={species?.species ?? null}
                 loading={loading}
                 onRetry={retry}
                 selected={selectedSpecies}
-                onSelect={(name) =>
-                  setChosenSpecies(
-                    name === selectedSpecies ? null : toFishModel(name),
-                  )
-                }
+                onSelect={selectSalmon}
                 open={salmonOpen}
                 onOpenChange={setSalmonOpen}
               />
@@ -225,7 +232,7 @@ function MapPage() {
             </div>
           )}
           {entered && progress > 0.9 && (
-            <div className="absolute bottom-[242px] left-1/2 z-10 -translate-x-1/2 lg:bottom-8">
+            <div className="absolute bottom-[242px] left-1/2 z-10 -translate-x-1/2 max-lg:kids:bottom-[316px] lg:bottom-8">
               <SceneControls underwater onBackToSurface={backToSurface} />
             </div>
           )}

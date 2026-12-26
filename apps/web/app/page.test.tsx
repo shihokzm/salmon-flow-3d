@@ -281,6 +281,47 @@ describe('the salmon', () => {
   });
 });
 
+describe('the salmon book in Kids', () => {
+  it('gives a stamp for every salmon, and keeps them in the next river', async () => {
+    position = UNDERWATER;
+    render(<Home />);
+    fireEvent.click(screen.getByText('Kids'));
+    pick('nanaimo');
+    await answer('08HB034');
+    await enter();
+    expect(screen.getByRole('status').textContent).toBe(
+      'Tap another salmon to get its stamp.',
+    );
+    expect(screen.getByText(/of 2 stamps/).textContent).toBe('1 of 2 stamps');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Coho' }));
+    expect(screen.getByText(/of 2 stamps/).textContent).toBe('2 of 2 stamps');
+    expect(screen.getByRole('status').textContent).toBe(
+      'You met both kinds of salmon!',
+    );
+
+    // Turning the fish off does not take the stamp away.
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Coho, stamp collected' }),
+    );
+    expect(screen.getByTestId('fish').textContent).toBe('none');
+    expect(screen.getByText(/of 2 stamps/).textContent).toBe('2 of 2 stamps');
+
+    pick('capilano');
+    await answer('08GA031');
+    expect(screen.getByText(/of 2 stamps/).textContent).toBe('2 of 2 stamps');
+  });
+
+  it('is not in Standard', async () => {
+    position = UNDERWATER;
+    render(<Home />);
+    pick('nanaimo');
+    await answer('08HB034');
+    await enter();
+    expect(screen.queryByText('My salmon book')).toBeNull();
+  });
+});
+
 describe('the reading', () => {
   it('says how old it is after three hours', async () => {
     render(<Home />);

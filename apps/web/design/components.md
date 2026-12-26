@@ -96,7 +96,17 @@ The same card in every data state, never a blank space.
 
 ## SpeciesPanel
 
-The species selector, bottom left on the underwater scene. White text with no card: the species name ("Pink salmon") with a round chevron to fold it away, "Last recorded in 2015" (Kids: "Last counted in 2015") and up to five round pictures with names. The first one is selected from the start. The selected one is larger, white, with a dark ring and a white ring. No source line here (it is in the Sources panel). When folded, only a "Salmon" pill remains. "Back to surface" is in the middle: at the bottom on desktop, above the species name on a phone.
+The species selector, bottom left on the underwater scene. White text with no card: the species name ("Pink salmon") with a round chevron to fold it away, "Last recorded in 2015" and up to five round pictures with names. The first one is selected from the start. The selected one is larger, white, with a dark ring and a white ring. No source line here (it is in the Sources panel). When folded, only a "Salmon" pill remains. "Back to surface" is in the middle: at the bottom on desktop, above the species name on a phone.
+
+## SalmonBook
+
+Kids under water: "My salmon book" takes the place of the round pictures. A white card with one stamp for every species recorded in this river. The line above it says "Last recorded here in 2015".
+
+- **Not met yet**: a dashed frame on `surface-2`.
+- **Met**: a postage stamp, `accent` at 24% on `surface`, a little tilted, with a check mark. It lands with a small press, which stops under reduced motion.
+- **Selected**: a white stamp on `ink`, straight.
+- The top right counts the stamps ("3 of 5 stamps"). The line at the bottom says what is left, then "You met all five kinds of salmon!". A river with three species is complete at three.
+- The salmon that is selected at the start gives the first stamp. Stamps stay when the river changes, until the page is closed.
 
 ## ChartPanel
 
