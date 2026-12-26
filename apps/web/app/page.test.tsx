@@ -84,6 +84,8 @@ const callsFor = (station: string) =>
 const answer = (station: string) =>
   act(async () => callsFor(station).forEach((c) => c.answer()));
 const pick = (id: string) => fireEvent.click(screen.getByText(`pick ${id}`));
+const turnOnKids = () =>
+  fireEvent.click(screen.getByRole('switch', { name: 'Kids mode' }));
 const enter = () => act(async () => vi.advanceTimersByTime(1400));
 
 beforeEach(() => {
@@ -213,7 +215,7 @@ describe('when a request fails', () => {
     async (mode) => {
       broken = ['range'];
       render(<Home />);
-      fireEvent.click(screen.getByText(mode));
+      if (mode === 'Kids') turnOnKids();
       pick('nanaimo');
       await answer('08HB034');
       await enter();
@@ -285,7 +287,7 @@ describe('the salmon book in Kids', () => {
   it('gives a stamp for every salmon, and keeps them in the next river', async () => {
     position = UNDERWATER;
     render(<Home />);
-    fireEvent.click(screen.getByText('Kids'));
+    turnOnKids();
     pick('nanaimo');
     await answer('08HB034');
     await enter();
@@ -310,6 +312,21 @@ describe('the salmon book in Kids', () => {
     pick('capilano');
     await answer('08GA031');
     expect(screen.getByText(/of 2 stamps/).textContent).toBe('2 of 2 stamps');
+  });
+
+  it('goes away when Kids mode is turned off', async () => {
+    position = UNDERWATER;
+    render(<Home />);
+    pick('nanaimo');
+    await answer('08HB034');
+    await enter();
+    turnOnKids();
+    expect(screen.getByText('My salmon book')).toBeTruthy();
+    const kids = screen.getByRole('switch', { name: 'Kids mode' });
+    expect(kids.getAttribute('aria-checked')).toBe('true');
+    fireEvent.click(kids);
+    expect(kids.getAttribute('aria-checked')).toBe('false');
+    expect(screen.queryByText('My salmon book')).toBeNull();
   });
 
   it('is not in Standard', async () => {

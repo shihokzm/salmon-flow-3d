@@ -15,7 +15,7 @@ export default function RiverBar({ riverName, onBack }: Props) {
         className="relative flex h-full shrink-0 items-center gap-1 rounded-md px-3 text-std-button after:absolute after:-inset-1 max-sm:gap-0.5 max-sm:pr-1.5 max-sm:pl-1 max-sm:tracking-[-0.02em] max-sm:text-[13px] max-sm:kids:text-[13px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent kids:text-kids-button"
       >
         <Icon name="chevron-left" className="max-sm:size-4" />
-        <span className="max-[374px]:hidden">Map</span>
+        <span className="max-sm:hidden">Map</span>
       </button>
       <span
         aria-hidden="true"

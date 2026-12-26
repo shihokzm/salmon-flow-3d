@@ -14,7 +14,6 @@ A pill with 2 or 3 options, used for the chart period.
 
 - Standard: 24h, 7d, 30d. The selected option is a filled `accent` pill with `on-accent` text. Quiet track in `surface-2`.
 - Kids: only "1 hour" and "1 day". The selected option is `kids-fill`.
-- The Standard / Kids switch in the top right is the same pill with `ink` as the selected fill (see TopControls).
 
 ## Logo
 
@@ -27,9 +26,9 @@ The logo, placed straight on the map with no box behind it. Top left, 30px high 
 
 ## TopControls
 
-The three controls at the top right of every screen: the Standard / Kids switch, the day and night button, and the (i) About button. 16px from the screen edges, 10px apart.
+The three controls at the top right of every screen: the Kids mode switch, the day and night button, and the (i) About button. 16px from the screen edges, 10px apart.
 
-- The switch is a pill on `surface`. The selected side is filled with `ink` (Standard) or `kids-fill` (Kids). Changing it keeps the current screen: only the look changes.
+- "Kids mode" is one on/off switch in a pill on `surface`. Off is Standard (`ink-3` track). On is Kids (`kids-fill` track). Changing it keeps the current screen: only the look changes.
 - The round button switches day and night, nothing else. It shows a moon in Day and a sun in Night.
 - The (i) button opens one panel with the licences and what the data is. It is the same on every screen.
 - Buttons are 44px. Do not add other controls here.

@@ -1,5 +1,5 @@
 import Button from '@/src/components/ui/Button';
-import SegmentedControl from '@/src/components/ui/SegmentedControl';
+import Switch from '@/src/components/ui/Switch';
 
 type Mode = 'standard' | 'kids';
 type Theme = 'day' | 'night';
@@ -14,11 +14,6 @@ type Props = {
   onAboutClick: () => void;
 };
 
-const MODES = [
-  { value: 'standard', label: 'Standard' },
-  { value: 'kids', label: 'Kids' },
-] as const;
-
 export default function TopControls({
   mode,
   onModeChange,
@@ -30,12 +25,10 @@ export default function TopControls({
   const isDay = theme === 'day';
   return (
     <div className="flex items-center gap-[5px] sm:gap-[10px]">
-      <SegmentedControl
-        label="Mode"
-        options={MODES}
-        value={mode}
-        onChange={onModeChange}
-        look="ink"
+      <Switch
+        label="Kids mode"
+        checked={mode === 'kids'}
+        onChange={(on) => onModeChange(on ? 'kids' : 'standard')}
       />
       <div className="flex gap-[5px] sm:gap-[10px]">
         <Button

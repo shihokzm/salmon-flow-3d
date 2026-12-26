@@ -145,7 +145,7 @@ function MapPage() {
             </div>
           )}
           {entered && river && (
-            <div className="absolute left-3 top-4 z-20 max-w-[calc(100%-215px)] sm:left-4 sm:max-w-none">
+            <div className="absolute left-3 top-4 z-20 max-w-[calc(100%-219px)] max-[374px]:max-w-[calc(100%-213px)] sm:left-4 sm:max-w-none">
               <RiverBar riverName={river.name} onBack={backToMap} />
             </div>
           )}
