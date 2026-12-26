@@ -19,7 +19,9 @@ type Props = {
 export default function MapHero({ title, highlight, children }: Props) {
   return (
     <div className="pointer-events-none absolute inset-0 text-ink">
-      <div className="absolute inset-x-0 top-0 h-[350px] bg-linear-to-b from-wash via-wash/80 via-60% to-transparent sm:inset-y-0 sm:right-auto sm:h-auto sm:w-[480px] sm:bg-linear-to-r sm:via-wash/70 sm:via-45%" />
+      {/* The soft wash: a band at the top on a phone, a round glow behind the text from 640px. */}
+      <div className="absolute inset-x-0 top-0 h-[350px] bg-linear-to-b from-wash via-wash/80 via-60% to-transparent sm:hidden" />
+      <div className="absolute top-[61%] left-[110px] hidden h-[820px] w-[660px] -translate-1/2 bg-radial-[closest-side] from-wash from-25% via-wash/75 via-55% to-transparent sm:block lg:w-[860px]" />
       <Logo className="absolute top-[25px] left-3 h-[18px] w-auto sm:top-[42px] sm:left-[54px] sm:h-[30px] night:hidden" />
       <Logo
         tone="white"

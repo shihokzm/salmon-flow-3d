@@ -20,7 +20,7 @@ A pill with 2 or 3 options, used for the chart period.
 
 The logo, placed straight on the map with no box behind it. Top left, 30px high on desktop and 18px on a phone.
 
-- On the map screen it sits on the soft wash that fades in from the left (MapHero), so use the ink artwork (`assets/Logo/logo-ink.svg`), the same in Standard and Kids. Use the white artwork (`logo-white.svg`) only on dark areas such as Night.
+- On the map screen it sits on the map, above the soft round glow (MapHero), so use the ink artwork (`assets/Logo/logo-ink.svg`), the same in Standard and Kids. Use the white artwork (`logo-white.svg`) only on dark areas such as Night.
 - No shadow, outline or glow on the logo, in any mode.
 - On a river screen the logo is replaced by RiverBar.
 - Never put the logo in a white box and never add a tagline to it.
@@ -55,7 +55,7 @@ The label next to a river pin on the map. Pressing it opens that river straight 
 
 ## MapHero
 
-The introduction on the left of the map screen: it says what the app does. Text sits straight on the map, over a soft wash from `surface` that fades to nothing on the right. No box.
+The introduction on the left of the map screen: it says what the app does. Text sits straight on the map, over a soft round glow in `wash` that fades to nothing on every side. On a phone it is a band at the top. No box.
 
 - First line `ink`, second line `accent`. Large heading 64px on desktop (`std-title` scaled up), body 18px in `ink-2`.
 - Sample copy here; the real text comes from the code.
