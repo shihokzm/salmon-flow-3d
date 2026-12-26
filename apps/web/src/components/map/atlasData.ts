@@ -132,19 +132,32 @@ export function overviewCamera(w: number, h: number) {
       zoom: zoomFor(scale),
     };
   }
+  // Capilano is the river nearest to the top right corner.
+  const [lng, lat] = RIVERS.find((r) => r.id === 'capilano')!.station;
   if (w / h < 1) {
+    // A tablet held upright: the rivers sit above the text.
+    const scale = Math.max(0.383 * h, 0.536 * w);
     return {
-      // A tablet held upright: the rivers sit above and to the right of the text.
-      center: [-123.853, 48.98] as [number, number],
+      // Its name needs 104px on the right.
+      center: [Math.max(-123.853, lng - (w / 2 - 104) / scale), 48.98] as [
+        number,
+        number,
+      ],
       pitch: 0,
       bearing: 0,
-      zoom: zoomFor(Math.max(0.383 * h, 0.536 * w)),
+      zoom: zoomFor(scale),
     };
   }
+  const zoom = 8.017 + Math.log2(Math.max(w / 1360, h / 844));
+  // On a low screen its name must stay below the buttons at the top.
+  const tallScale = ((512 * 2 ** zoom) / 360) * 1.527;
   return {
-    center: [-123.947, 49.037] as [number, number],
+    center: [-123.947, Math.max(49.037, lat - (h / 2 - 176) / tallScale)] as [
+      number,
+      number,
+    ],
     pitch: 0,
     bearing: 0,
-    zoom: 8.017 + Math.log2(Math.max(w / 1360, h / 844)),
+    zoom,
   };
 }

@@ -46,9 +46,10 @@ The top-left box on river screens: a back button (‹ Map), a divider and the ri
 
 The label next to a river pin on the map. Pressing it opens that river straight away: there is no card and no choice of mode.
 
-- Default: `surface`, `radius-sm`, a small arrow in `accent`.
+- Default: `surface`, `radius-sm`, a white arrow in an `accent` circle. In Kids a plain chevron.
 - Selected (just pressed): `ink` fill with a check mark.
 - Faded: when one river is selected, the others fade to 70% white.
+- 48px high with `std-title`. On a phone 36px with `std-label`.
 - In Kids the label has a 3px `kids-line` outline and the hard shadow.
 - Labels are only river names. Town names on the map are plain text, never boxed.
 
@@ -56,9 +57,11 @@ The label next to a river pin on the map. Pressing it opens that river straight 
 
 The introduction on the left of the map screen: it says what the app does. Text sits straight on the map, over a soft round glow in `wash` that fades to nothing on every side. On a phone it is a band at the top. No box.
 
-- First line `ink`, second line `accent`. Large heading 64px on desktop (`std-title` scaled up), body 18px in `ink-2`.
+- First line `ink`, second line `accent`. Large heading 72px on desktop, body 18px. A tablet held upright has the text at the bottom.
 - Sample copy here; the real text comes from the code.
-- In Kids the heading and body use Nunito, and the second line uses `kids-fill` behind the text as a highlight.
+- In Kids the heading is Nunito in `ink`, with a `kids-fill` line under the second line.
+- Kids has no body text. **KidsSteps** takes its place: four pictures on a path (click a river name, follow the river in 3D, check water levels and flow, collect salmon stamps). Below 1024px they are in one row. The map and river pictures (`public/guide`) are taken from the app.
+- Standard says "Click any river name to start." beside the Cowichan label, with an arrow (**MapCallout**). On a phone the same line is under the body text. It says "Tap" on a touch screen.
 
 ## SceneControls
 

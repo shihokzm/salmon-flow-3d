@@ -139,8 +139,8 @@ function MapPage() {
           {focus === 'overview' && !entered && (
             <div className="pointer-events-none absolute inset-0 z-[6]">
               <MapHero title="Explore" highlight="BC’s rivers">
-                Follow a river to the sea. Compare 30 days of water levels and
-                flow, and explore past salmon records.
+                Follow a river in 3D, compare 30 days of water levels and flow
+                rates, and explore past salmon records.
               </MapHero>
             </div>
           )}

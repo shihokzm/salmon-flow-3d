@@ -5,6 +5,7 @@ import Image from 'next/image';
 import mapboxgl from 'mapbox-gl';
 import 'mapbox-gl/dist/mapbox-gl.css';
 import SourcesPanel from '@/src/components/dialogs/SourcesPanel';
+import MapCallout from '@/src/components/map-ui/MapCallout';
 import RiverLabel from '@/src/components/map-ui/RiverLabel';
 import Dialog from '@/src/components/ui/Dialog';
 import { addWaves, atlasStyle, PALETTES, pigment } from './atlasStyle';
@@ -298,6 +299,7 @@ export function AtlasMap({
                 faded={focus !== r.id && RIVERS.some((o) => o.id === focus)}
                 onClick={() => onSelectRiver?.(r.id)}
               />
+              {r.id === 'cowichan' && focus === 'overview' && <MapCallout />}
             </div>
           </div>
         ))}

@@ -269,8 +269,8 @@ export default function Samples({ theme, mode }: Props) {
       <div className="flex flex-col gap-4 bg-sea-light">
         <div className="relative h-[700px]">
           <MapHero title="Explore" highlight="BC’s rivers">
-            Follow a river to the sea. Compare 30 days of water levels and flow,
-            and explore past salmon records.
+            Follow a river in 3D, compare 30 days of water levels and flow
+            rates, and explore past salmon records.
           </MapHero>
         </div>
         {/* The text is white: in the app the scene is dark here. */}
